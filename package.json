@@ -1,0 +1,21 @@
+{
+  "name": "claude-team-relay",
+  "version": "1.0.0",
+  "description": "Multi-user team tool for collaborating with Claude on shared projects. Teammates log in with their own account and pick up shared conversations where anyone left off.",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --no-warnings --watch server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
