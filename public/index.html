@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Relay — shared Claude projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- AUTH VIEW -->
+<section id="view-auth" class="view view-auth">
+  <div class="auth-card">
+    <div class="brand">
+      <span class="brand-mark">⟡</span>
+      <span class="brand-name">Relay</span>
+    </div>
+    <p class="brand-tagline">One project. Every teammate. Same thread, picked up wherever the last person left it.</p>
+
+    <div class="auth-tabs">
+      <button class="auth-tab is-active" data-tab="login">Log in</button>
+      <button class="auth-tab" data-tab="register">Create account</button>
+    </div>
+
+    <form id="form-login" class="auth-form">
+      <label>Email<input type="email" id="login-email" required autocomplete="email" /></label>
+      <label>Password<input type="password" id="login-password" required autocomplete="current-password" /></label>
+      <button type="submit" class="btn btn-primary">Log in</button>
+    </form>
+
+    <form id="form-register" class="auth-form" hidden>
+      <label>Name<input type="text" id="reg-name" required autocomplete="name" /></label>
+      <label>Email<input type="email" id="reg-email" required autocomplete="email" /></label>
+      <label>Password<input type="password" id="reg-password" required autocomplete="new-password" minlength="8" /></label>
+      <button type="submit" class="btn btn-primary">Create account</button>
+    </form>
+  </div>
+</section>
+
+<!-- APP VIEW -->
+<section id="view-app" class="view view-app" hidden>
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="brand brand-small">
+        <span class="brand-mark">⟡</span>
+        <span class="brand-name">Relay</span>
+      </div>
+      <button id="btn-logout" class="btn-ghost" title="Log out">Log out</button>
+    </div>
+
+    <div class="who-am-i" id="who-am-i"></div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-head">
+        <h2>Projects</h2>
+        <button id="btn-new-project" class="btn-icon" title="New project">+</button>
+      </div>
+      <ul id="project-list" class="project-list"></ul>
+    </div>
+  </aside>
+
+  <main class="main" id="main-empty">
+    <div class="empty-state">
+      <p class="empty-eyebrow">No project open</p>
+      <h1>Pick a project, or start one.</h1>
+      <p>Every teammate you add can open the same threads and keep the conversation with Claude going right where you left off.</p>
+    </div>
+  </main>
+
+  <main class="main" id="main-project" hidden>
+    <header class="project-header">
+      <div>
+        <p class="project-eyebrow">Project</p>
+        <h1 id="project-title"></h1>
+      </div>
+      <div class="project-header-actions">
+        <div id="member-avatars" class="member-avatars"></div>
+        <button id="btn-invite" class="btn-secondary">Invite teammate</button>
+        <button id="btn-new-thread" class="btn-primary">New thread</button>
+      </div>
+    </header>
+
+    <div class="project-body">
+      <div class="thread-list-panel">
+        <h2>Threads</h2>
+        <ul id="thread-list" class="thread-list"></ul>
+      </div>
+
+      <div class="chat-panel" id="chat-panel" hidden>
+        <div class="relay-strip" id="relay-strip"></div>
+        <div class="chat-scroll" id="chat-scroll"></div>
+        <form id="form-message" class="message-form">
+          <textarea id="message-input" placeholder="Message this project's Claude thread…" rows="1" required></textarea>
+          <button type="submit" class="btn-primary" id="btn-send">Send</button>
+        </form>
+      </div>
+
+      <div class="chat-panel-empty" id="chat-panel-empty">
+        <p>Select a thread on the left, or start a new one.</p>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- INVITE MODAL -->
+<div id="modal-invite" class="modal" hidden>
+  <div class="modal-card">
+    <h2>Invite a teammate</h2>
+    <p class="modal-hint">They need a Relay account already — ask them to create one, then invite by email.</p>
+    <form id="form-invite">
+      <input type="email" id="invite-email" placeholder="teammate@company.com" required />
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close-modal>Cancel</button>
+        <button type="submit" class="btn-primary">Send invite</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- NEW PROJECT MODAL -->
+<div id="modal-project" class="modal" hidden>
+  <div class="modal-card">
+    <h2>Name your project</h2>
+    <form id="form-project">
+      <input type="text" id="project-name" placeholder="e.g. Q3 onboarding rewrite" required />
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close-modal>Cancel</button>
+        <button type="submit" class="btn-primary">Create</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- NEW THREAD MODAL -->
+<div id="modal-thread" class="modal" hidden>
+  <div class="modal-card">
+    <h2>Start a thread</h2>
+    <form id="form-thread">
+      <input type="text" id="thread-title" placeholder="e.g. Landing page copy" required />
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close-modal>Cancel</button>
+        <button type="submit" class="btn-primary">Create</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
